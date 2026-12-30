@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课堂任务：给薄板编码——450 个体素，AI 值不值？（18 分钟）</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root{ --red:#B61616; --red2:#A31019; --dark:#202124; --line:#e6d8d8; --bg:#faf7f6; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+        color:var(--dark); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  header{ background:#fff; border-bottom:3px solid var(--red); padding:18px 24px 14px; }
+  header .row{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; max-width:1080px; margin:0 auto; }
+  h1{ font-size:23px; margin:0 0 6px; color:var(--red); letter-spacing:.3px; line-height:1.4; }
+  .sub{ font-size:13.5px; color:#555; margin:0; line-height:1.6; }
+  .badge{ font-size:12px; color:var(--red2); border:1px solid var(--red2); border-radius:20px; padding:4px 12px; white-space:nowrap; }
+  main{ max-width:1080px; margin:0 auto; padding:16px 18px 40px; display:grid; gap:14px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 20px 18px; }
+  .card h2{ font-size:17px; margin:0 0 8px; }
+  .tag{ display:inline-block; font-size:12px; color:#fff; background:var(--red); border-radius:4px;
+        padding:1px 8px; margin-right:8px; vertical-align:2px; font-weight:400; }
+  .time{ font-size:12.5px; color:#999; font-weight:400; margin-left:8px; }
+  .lead{ font-size:13.5px; color:#555; margin:2px 0 12px; line-height:1.7; }
+  .goal{ background:#fdf0f0; border-left:6px solid #A31019; }
+  .goal h2{ color:#A31019; font-size:19px; margin-bottom:8px; }
+  .goal .q{ font-size:14px; line-height:1.8; margin:0 0 10px; }
+  .goal ol{ margin:0 0 0 20px; padding:0; font-size:14px; line-height:1.95; }
+  .goal li b{ color:#A31019; }
+  .goal .map{ font-size:12.5px; color:#8a5a5a; margin:10px 0 0; line-height:1.7; }
+  .patterns{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin:10px 0 12px; }
+  .pat{ background:#fff; border:2px solid var(--line); border-radius:8px; padding:8px; cursor:pointer;
+        font-family:inherit; text-align:center; }
+  .pat:hover{ border-color:var(--red); }
+  .pat.on{ border-color:var(--red); background:#fdf0f0; }
+  .pat b{ display:block; font-size:12.5px; color:var(--red2); margin-bottom:6px; font-weight:700; }
+  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:2px; width:100%; max-width:92px; margin:0 auto; }
+  .grid4 i{ aspect-ratio:1; border-radius:2px; background:#f0e8e8; display:block; }
+  .grid4 i.on{ background:var(--red); }
+  .btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .btn{ background:var(--red); color:#fff; border:0; border-radius:6px; padding:9px 14px;
+        font-size:13.5px; cursor:pointer; font-family:inherit; min-height:38px; }
+  .btn:hover{ background:var(--red2); }
+  .btn.ghost{ background:#fff; color:var(--red); border:1px solid var(--red); }
+  .btn.ghost:hover{ background:#fdf0f0; }
+  .panel{ background:#fcf8f8; border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-top:10px; }
+  .panel h3{ font-size:13px; color:var(--red2); margin:0 0 8px; letter-spacing:.5px; }
+  .orbit{ display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px; }
+  .orbit .grid4{ max-width:64px; }
+  .orbit span{ display:block; font-size:10.5px; color:#888; text-align:center; margin-top:3px; }
+  .ans{ background:#f3f8f4; border-left:5px solid #2e7d5b; border-radius:0 8px 8px 0;
+        padding:12px 16px; margin-top:10px; font-size:13.5px; line-height:1.85; display:none; }
+  .ans.show{ display:block; }
+  .ans b{ color:#1f5c42; }
+  .ans ul{ margin:6px 0 0 20px; padding:0; }
+  .qline{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:9px 0; font-size:13.5px; line-height:1.7; }
+  .qline label{ min-width:210px; }
+  input[type=text]{ width:110px; font-family:Consolas,"Courier New",monospace; font-size:15px;
+        border:1px solid #d5c6c6; border-radius:6px; padding:7px 9px; background:#fff; }
+  .fb{ font-size:12.5px; margin-left:4px; min-width:56px; }
+  .fb.ok{ color:#1f5c42; font-weight:700; }
+  .fb.no{ color:var(--red); }
+  table.tbl{ width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; margin-top:8px; }
+  table.tbl th{ background:var(--red); color:#fff; font-weight:400; padding:6px 4px; }
+  table.tbl td{ border-bottom:1px solid #f0e8e8; padding:5px 4px; text-align:center; color:#333; }
+  details{ margin-top:10px; font-size:13px; color:#555; }
+  details summary{ cursor:pointer; color:var(--red2); font-size:13.5px; padding:4px 0; }
+  details p{ line-height:1.8; margin:6px 0; }
+  pre{ background:#f7f2f2; border-radius:6px; padding:10px 12px; font-size:12px; overflow-x:auto; line-height:1.6; }
+  footer{ max-width:1080px; margin:0 auto; padding:0 18px 30px; font-size:12px; color:#888; line-height:1.8; }
+  @media (max-width:760px){
+    header{ padding:14px 16px 12px; }
+    h1{ font-size:19px; }
+    main{ padding:12px 12px 32px; gap:12px; }
+    .card{ padding:14px 14px 16px; }
+    .patterns{ grid-template-columns:repeat(3,1fr); }
+    .orbit{ grid-template-columns:repeat(4,1fr); }
+    .qline label{ min-width:100%; }
+    input[type=text]{ font-size:16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="row">
+    <div>
+      <h1>课堂任务：给薄板编码——450 个体素，AI 值不值？</h1>
+      <p class="sub">《人工智能与材料科学》第 10 讲 ｜ 约 18 分钟 ｜ 手机可做，手算或写代码二选一</p>
+    </div>
+    <div class="badge">扫码即用 · 无需安装</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="card goal">
+    <h2>这个任务要干什么</h2>
+    <p class="q"><b>情境</b>：一块 40×40×1 mm 的平板被拆成 15×15×2＝450 个体素，每个体素可选「主动材料 1」或「被动材料 0」。不同排布受热后会变成不同形状。<b>要回答的问题：面对海量排布，为什么必须让 AI 学规律，以及这次「提速万倍」到底值不值？</b></p>
+    <ol>
+      <li><b>编码与对称（6 分钟）</b>：给 6 个简化图案做旋转＋镜像共 8 种变换，数等价类。</li>
+      <li><b>组合爆炸（6 分钟）</b>：用对数算 2⁴⁵⁰ 的量级，再算穷举要多少年。</li>
+      <li><b>算清加速的账（6 分钟）</b>：算提速倍数和「回本点」，再回答讨论题。</li>
+    </ol>
+    <p class="map">对应课件案例四：材料空间排列 → 0/1 矩阵编码 → 有限元生成数据 → ResNet 学习 → 预测三维形状。判据：输入只能来自课件给出的数字；只做量级估算，不用训练误差当评判。</p>
+  </section>
+
+  <!-- ===== Step 1 ===== -->
+  <section class="card">
+    <h2><span class="tag">第 1 步</span>编码与对称<span class="time">约 6 分钟</span></h2>
+    <p class="lead">下面 6 个 4×4 图案是<b>课堂简化练习</b>（真实薄板是 15×15×2）。点一个图案，看它在 8 种对称变换下变成什么样；再猜一猜 6 个图案能归成几类。</p>
+    <div class="patterns" id="patterns"></div>
+    <div class="btns">
+      <button class="btn" id="reveal1">揭晓等价类</button>
+      <button class="btn ghost" id="reset1">收起答案</button>
+    </div>
+    <div class="panel" id="orbitPanel" style="display:none">
+      <h3 id="orbitTitle"></h3>
+      <div class="orbit" id="orbitBox"></div>
+    </div>
+    <div class="ans" id="ans1">
+      <b>答案：4 个等价类</b> —— {P1, P2}、{P4, P5}、{P3}、{P6}。
+      <ul>
+        <li>主动材料数：P1/P2 = 1，P3/P4/P5 = 4，P6 = 8。</li>
+        <li>轨道大小：P1/P2/P4/P5 = 4，P3 = 1（高度对称），P6 = 2（棋盘）。</li>
+        <li>课件 p59 说训练数据「经对称增强后共 90 万组」。若按 8 种对称操作反推，原始排布约 900 000 ÷ 8 = <b>112 500</b> 组。<b>数据增强是把几何先验写进数据，不是凭空多出实验。</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Step 2 ===== -->
+  <section class="card">
+    <h2><span class="tag">第 2 步</span>组合爆炸<span class="time">约 6 分钟</span></h2>
+    <p class="lead">450 个体素各有 2 种选择。别试图直接算 2⁴⁵⁰——用 <code>450 × log₁₀2</code>。课件 p61 给出有限元一次预测约 39 600 s ÷ 1000 = <b>39.6 秒</b>。</p>
+    <div class="qline"><label>log₁₀(2⁴⁵⁰) ≈</label><input type="text" id="i21" placeholder="一位小数"><span class="fb" id="f21"></span></div>
+    <div class="qline"><label>2⁴⁵⁰ ≈ ＿＿ × 10¹³⁵</label><input type="text" id="i22" placeholder="如 2.9"><span class="fb" id="f22"></span></div>
+    <div class="btns">
+      <button class="btn" id="check2">检查</button>
+      <button class="btn ghost" id="reveal2">揭晓答案</button>
+    </div>
+    <div class="ans" id="ans2">
+      <b>log₁₀ = 135.4635，所以 2⁴⁵⁰ ≈ 2.907 × 10¹³⁵</b>（课件写 2.9 × 10¹³⁵）。
+      <ul>
+        <li>按 39.6 秒/次逐一仿真：约 <b>3.65 × 10¹²⁹ 年</b>，是宇宙年龄（1.38 × 10¹⁰ 年）的约 <b>2.6 × 10¹¹⁹ 倍</b>。</li>
+        <li>注意这是忽略制造与几何约束的<b>理论组合数</b>；真实设计空间小一些，但逐一实验或模拟仍绝无可能。</li>
+        <li>所以路线只能是：用有限元生成一部分「排布 → 变形坐标」配对数据，让网络学出映射（课件 p59），而不是穷举。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Step 3 ===== -->
+  <section class="card">
+    <h2><span class="tag">第 3 步</span>算清加速的账<span class="time">约 6 分钟</span></h2>
+    <p class="lead">课件 p61：一次性预测 1 000 种排布，AI 用 3.6 秒（即 0.0036 秒/次）；有限元随机排布 39 600 秒、岛状排布 100 800 秒。前期用有限元生成训练数据约 <b>95 小时</b>。</p>
+    <div class="qline"><label>随机排布提速 ≈ ＿＿ 倍</label><input type="text" id="i31" placeholder="如 11000"><span class="fb" id="f31"></span></div>
+    <div class="qline"><label>岛状排布提速 ≈ ＿＿ 倍</label><input type="text" id="i32" placeholder="如 28000"><span class="fb" id="f32"></span></div>
+    <div class="qline"><label>随机排布回本需 ≈ ＿＿ 次预测</label><input type="text" id="i33" placeholder="如 8637"><span class="fb" id="f33"></span></div>
+    <div class="qline"><label>岛状排布回本需 ≈ ＿＿ 次预测</label><input type="text" id="i34" placeholder="如 3393"><span class="fb" id="f34"></span></div>
+    <div class="btns">
+      <button class="btn" id="check3">检查</button>
+      <button class="btn ghost" id="reveal3">揭晓答案</button>
+    </div>
+    <div class="ans" id="ans3">
+      <table class="tbl">
+        <tr><th>项目</th><th>有限元（1 000 次）</th><th>AI（1 000 次）</th><th>提速</th></tr>
+        <tr><td>随机排布</td><td>11 小时 / 39 600 s</td><td>3.6 s</td><td><b>11 000 倍</b></td></tr>
+        <tr><td>岛状排布</td><td>28 小时 / 100 800 s</td><td>3.6 s</td><td><b>28 000 倍</b></td></tr>
+      </table>
+      <ul>
+        <li>95 h = 342 000 s 前期成本 ÷（每次省下的时间）：随机排布约 <b>8 637 次</b>、岛状排布约 <b>3 393 次</b>预测才回本（未计训练成本，属课堂量级估算）。</li>
+        <li>课件 p60：x/y 坐标 R² &gt; 0.999、z 坐标 R² = 0.995，最大偏差 0.34–1.04 mm（约 1%–2.6%）——这是<b>验证集</b>上与有限元基准的吻合，不是对新材料的实验验证。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>交一句话 + 讨论</h2>
+    <p class="lead">每组交：等价类 ＿ 个；2⁴⁵⁰ ≈ ＿＿ × 10¹³⁵；随机排布回本约 ＿＿ 次；并用一句话回答「AI 一定更快、更可靠吗？」</p>
+    <details><summary>讨论点 1：R² 高，等于外推可靠吗？</summary>
+      <p>课件 p60 的高 R² 来自与有限元模拟基准的对照，且限于验证集分布内。更换新材料、超范围工况或更大变形时，仍需仿真与实验验证（p61 末句）。这与案例一「青岛预测得准 ≠ 所有站点都准」、案例二「只看前 20% 记录就要检验后 80%」是同一条检验逻辑。</p></details>
+    <details><summary>讨论点 2：为什么「学规律」能绕开穷举？</summary>
+      <p>450 个 0/1 体素看似组合爆炸，但形态由热膨胀失配的力学规律支配，规律本身是低维、可学习的。ResNet 学的是「空间排布 → 三维坐标」的映射，而不是记住 2⁴⁵⁰ 个答案。代价是必须先花 95 小时用有限元造数据。</p></details>
+    <details><summary>讨论点 3：对称增强省下了什么？</summary>
+      <p>物理规律不随旋转、镜像改变。把这一先验写进数据，等效样本数扩大 8 倍，等于用同一批昂贵仿真换来更多训练信号。这是「物理约束进入 AI」的轻量形式，呼应案例二的 PINN 用 Paris 定律约束扩展速率。</p></details>
+    <details><summary>讨论点 4：提速万倍，是免费午餐吗？</summary>
+      <p>不是。前期 95 小时 FEM 造数据 + 训练是固定成本；只有预测次数超过回本点才划算。若只算一两个新结构，直接跑有限元反而更快。判断 AI 有没有用，要回到「具体问题 + 具体规模」。</p></details>
+    <details><summary>附：可复制的 Python 参考代码</summary>
+      <pre>import numpy as np, math
+P={'P1':[[1,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+   'P2':[[0,0,0,1],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+   'P3':[[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,0]],
+   'P4':[[1,1,0,0],[1,1,0,0],[0,0,0,0],[0,0,0,0]],
+   'P5':[[0,0,1,1],[0,0,1,1],[0,0,0,0],[0,0,0,0]],
+   'P6':[[1,0,1,0],[0,1,0,1],[1,0,1,0],[0,1,0,1]]}
+def orbit(a):
+    return {tuple(np.rot90(np.fliplr(a) if m else a,k).flat)
+            for k in range(4) for m in (0,1)}
+canon={n:min(orbit(np.array(v))) for n,v in P.items()}
+print('等价类数 =',len(set(canon.values())))       # 4
+N=450*math.log10(2)
+print('2^450 = %.3fe135'%(10**(N-135)))           # 2.907e135
+print('穷举 = %.2e 年'%(10**N*39.6/3.15576e7))    # 3.65e129
+print('提速 =',39600/3.6,100800/3.6)               # 11000 / 28000
+print('回本 =',[round(95*3600/(t-0.0036))
+                for t in (39.6,100.8)])            # 8637 / 3393</pre></details>
+  </section>
+
+</main>
+
+<footer>
+  数据与图源见课件案例四：Sun et al., Nature Communications 15, 5509 (2024), Fig. 1 &amp; 3、Table 1； Gladman et al., Nature Materials 15, 413–418 (2016)。
+  6 个 4×4 图案与全部量级估算为课堂练习用简化数据，不是论文原始数据。
+</footer>
+
+<script>
+const P={
+ P1:[[1,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+ P2:[[0,0,0,1],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+ P3:[[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,0]],
+ P4:[[1,1,0,0],[1,1,0,0],[0,0,0,0],[0,0,0,0]],
+ P5:[[0,0,1,1],[0,0,1,1],[0,0,0,0],[0,0,0,0]],
+ P6:[[1,0,1,0],[0,1,0,1],[1,0,1,0],[0,1,0,1]]};
+const rot=(a,k)=>{let r=a.map(x=>x.slice());for(let n=0;n<k;n++){const m=[];for(let j=0;j<4;j++){m.push([0,1,2,3].map(i=>r[i][3-j]));}r=m;}return r;};
+const flip=a=>a.map(x=>x.slice().reverse());
+const key=a=>a.flat().join('');
+const orbitOf=a=>{const s=new Map();for(let k=0;k<4;k++)for(const m of [0,1]){const t=rot(m?flip(a):a,k);s.set(key(t),t);}return [...s.values()];};
+const gridHTML=a=>'<div class="grid4">'+a.flat().map(v=>'<i class="'+(v?'on':'')+'"></i>').join('')+'</div>';
+
+const box=document.getElementById('patterns');
+Object.keys(P).forEach(n=>{
+  const b=document.createElement('button');b.className='pat';b.dataset.n=n;
+  b.innerHTML='<b>'+n+'</b>'+gridHTML(P[n]);
+  b.onclick=()=>showOrbit(n);box.appendChild(b);
+});
+function showOrbit(n){
+  document.querySelectorAll('.pat').forEach(x=>x.classList.toggle('on',x.dataset.n===n));
+  const o=orbitOf(P[n]);
+  document.getElementById('orbitPanel').style.display='block';
+  document.getElementById('orbitTitle').textContent=
+    n+' 的 8 种对称变换（旋转 0/90/180/270° 及各镜像）→ '+o.length+' 个不同图案；主动材料 '+P[n].flat().reduce((s,v)=>s+v,0)+' 个';
+  document.getElementById('orbitBox').innerHTML=o.map((t,i)=>'<div>'+gridHTML(t)+'<span>#'+(i+1)+'</span></div>').join('');
+}
+document.getElementById('reveal1').onclick=()=>document.getElementById('ans1').classList.add('show');
+document.getElementById('reset1').onclick=()=>{document.getElementById('ans1').classList.remove('show');document.getElementById('orbitPanel').style.display='none';document.querySelectorAll('.pat').forEach(x=>x.classList.remove('on'));};
+
+const CHECKS=[
+ ['i21','f21',135.3,135.6],['i22','f22',2.8,3.0],
+ ['i31','f31',10000,12000],['i32','f32',26000,30000],
+ ['i33','f33',8000,9500],['i34','f34',3000,3900]];
+function check(ids){
+  ids.forEach(i=>{
+    const el=document.getElementById(CHECKS[i][0]),fb=document.getElementById(CHECKS[i][1]);
+    const v=parseFloat(el.value.replace(/[,，\s]/g,''));
+    if(isNaN(v)){fb.textContent='';fb.className='fb';return;}
+    const ok=v>=CHECKS[i][2]&&v<=CHECKS[i][3];
+    fb.textContent=ok?'✓ 对了':'再想想';fb.className='fb '+(ok?'ok':'no');
+  });
+}
+document.getElementById('check2').onclick=()=>check([0,1]);
+document.getElementById('check3').onclick=()=>check([2,3,4,5]);
+document.getElementById('reveal2').onclick=()=>document.getElementById('ans2').classList.add('show');
+document.getElementById('reveal3').onclick=()=>document.getElementById('ans3').classList.add('show');
+</script>
+</body>
+</html>
